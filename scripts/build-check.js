@@ -1,0 +1,2 @@
+import {access, mkdir, cp, rm} from 'node:fs/promises';
+await access('index.html'); await access('src/main.js'); await access('src/scheduler.js'); await rm('dist',{recursive:true,force:true}); await mkdir('dist',{recursive:true}); await cp('index.html','dist/index.html'); await cp('src','dist/src',{recursive:true}); await rm('dist/src/scheduler.test.mjs',{force:true}); console.log('Static build ready in dist/');
